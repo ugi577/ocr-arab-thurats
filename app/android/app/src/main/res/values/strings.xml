@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OCR Arab</string>
+    <string name="title_activity_main">OCR Arab</string>
+    <string name="package_name">id.mahaduna.ocrarab</string>
+    <string name="custom_url_scheme">id.mahaduna.ocrarab</string>
+</resources>

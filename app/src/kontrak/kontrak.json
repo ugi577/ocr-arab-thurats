@@ -1,0 +1,2624 @@
+{
+  "versi_kontrak": 1,
+  "versi_paket": "0.2.0",
+  "versi_skema": 2,
+  "kategori_sah": [
+    "umum",
+    "mushaf",
+    "hadits",
+    "matan",
+    "matan_syarah",
+    "matan_syarah_hasyiah",
+    "syarah",
+    "hasyiah"
+  ],
+  "kategori_berlapis": [
+    "matan_syarah",
+    "matan_syarah_hasyiah"
+  ],
+  "profil_sah": [
+    "arab",
+    "pegon",
+    "dwibahasa",
+    "manuskrip"
+  ],
+  "lapisan_sah": [
+    "matan",
+    "syarah",
+    "hasyiah"
+  ],
+  "penanda_matan_sah": [
+    "otomatis",
+    "ayat",
+    "kurung",
+    "guillemet",
+    "tidak"
+  ],
+  "aturan_arab": "ATURAN TRANSKRIPSI ARAB (wajib):\n1. Salin persis yang tercetak, huruf demi huruf, dari KANAN ke KIRI. Jangan memperbaiki, melengkapi, meringkas, atau menerjemahkan. Salah cetak ikut disalin apa adanya.\n2. Harakat: tulis hanya harakat yang tercetak. Jangan memberi harakat pada teks gundul, jangan membuang harakat yang ada. Perhatikan tasydid, tanwin, hamzah, dan titik huruf (ب ت ث ن ي / ج ح خ / ف ق).\n3. Jangan melengkapi dari hafalan. Ayat, hadits, dan syair ditulis sebatas yang TERLIHAT di gambar, walau Anda hafal lanjutannya.\n4. Angka ditulis seperti cetakan: angka Arab-Indic (٠١٢٣٤٥٦٧٨٩) tetap Arab-Indic. Baca tiap digit dengan teliti (٢/٣, ٥/٠, ٦/٧, ٧/٨ sering tertukar).\n5. Kata yang tidak terbaca jelas: tulis bacaan terbaik DI DALAM ⟦…⟧. Yang sama sekali tak terbaca: ⟦؟⟧. Dilarang menebak diam-diam — lebih baik sepuluh tanda ⟦…⟧ daripada satu kata karangan.\n6. Kutipan Al-Quran yang di cetakan diapit kurung ayat ditulis di dalam ﴿…﴾.\n7. Bila beberapa gambar adalah potongan berurutan dari satu halaman dan baris terbawah satu gambar muncul lagi di atas gambar berikutnya (tumpang tindih), tulis baris itu satu kali.\n8. Pakai huruf Arab baku (ي ك ه), tanpa karakter kendali arah, tanpa huruf Latin kecuali memang tercetak.",
+  "aturan_profil": {
+    "arab": "",
+    "pegon": "ATURAN TAMBAHAN KITAB JAWI / PEGON (Melayu / Jawa):\n- Pertahankan persis huruf khas Jawi/Pegon seperti چ ڠ ڤ ڬ ݢ ڽ ۏ ی bila tercetak; jangan mengubahnya menjadi huruf Arab lain.\n- Pertahankan ejaan Melayu/Jawa lama sebagaimana tercetak; jangan memodernkan ejaan.",
+    "dwibahasa": "ATURAN TAMBAHAN DWIBAHASA (Arab + Indonesia/Latin):\n- Salin baik teks Arab maupun teks Latin/terjemahan persis sesuai cetakan dan urutannya.",
+    "manuskrip": "ATURAN TAMBAHAN MANUSKRIP / TULISAN TANGAN:\n- Tulisan tangan/makhthuthat sering tidak memiliki titik lengkap atau ligatur rapat; setiap kata yang meragukan WAJIB ditaruh di dalam ⟦…⟧ daripada ditebak diam-diam."
+  },
+  "aturan_kategori": {
+    "umum": "",
+    "matan": "ATURAN KATEGORI MATAN MURNI:\n- Satu lapisan teks utama (matan); hamisy hanya catatan kaki atau tahqiq.",
+    "matan_syarah": "ATURAN KATEGORI MATAN + SYARAH:\n- Bedakan matan dan syarah baik pada isi badan (`blok`) maupun isi bingkai/kolom pinggir (`tepi`): isi field `lapisan` setiap blok dan setiap item `tepi` (`{\"teks\": ..., \"lapisan\": ...}`) dengan \"matan\" atau \"syarah\".\n- Ayat ﴿…﴾ atau teks matan di dalam syarah: pisahkan sebagai blok/item `tepi` tersendiri (\"matan\") bila tercetak terpisah (mis. potongan yang disyarah); bila menyatu di dalam kalimat syarah, biarkan di \"syarah\" — PERTAHANKAN kurung/penanda matan (﴿…﴾, (…), «…») persis seperti tercetak dan JANGAN memecah paragraf syarah menjadi blok-blok kecil hanya karena ada ayat/matan di dalamnya.\n- Syarah bergaya ta'liq dipecah satu blok per \"(قوله …)\" atau penanda serupa (قال/أقول/قوله); jangan menggabungkan seluruh halaman menjadi satu paragraf.",
+    "matan_syarah_hasyiah": "ATURAN KATEGORI MATAN + SYARAH + HASYIAH:\n- Tiga lapisan (\"matan\", \"syarah\", \"hasyiah\"): isi badan (`blok`) maupun isi bingkai/kolom pinggir (`tepi`) masing-masing diberi field `lapisan` sesuai isinya (setiap item `tepi` berbentuk `{\"teks\": ..., \"lapisan\": ...}`; letak fisik matan/syarah/hasyiah di badan atau pinggir mengikuti cetakan).\n- Ayat ﴿…﴾ atau matan yang menyatu di dalam kalimat syarah/tafsir biarkan di \"syarah\" — PERTAHANKAN kurung/penanda matan (﴿…﴾, (…), «…») persis seperti tercetak dan JANGAN memecah paragraf syarah menjadi blok-blok kecil hanya karena ada ayat/matan di dalamnya.\n- Hasyiah/syarah bergaya ta'liq dipecah satu blok per \"(قوله …)\" atau penanda serupa (قال/أقول/قوله); jangan menggabungkan seluruh halaman menjadi satu paragraf.",
+    "syarah": "ATURAN KATEGORI SYARAH:\n- Satu lapisan teks utama (syarah); kutipan matan yang disyarah ditandai sebagai blok jenis 'kutipan'.\n- Bila matan menyatu di dalam kalimat syarah, pertahankan kurung/penanda matan (﴿…﴾, (…), «…») persis seperti tercetak dan jangan memecah paragraf syarah karenanya.",
+    "hasyiah": "ATURAN KATEGORI HASYIAH:\n- Satu lapisan teks utama (hasyiah); kutipan matan/syarah yang dikomentari ditandai sebagai blok jenis 'kutipan'.",
+    "hadits": "ATURAN KATEGORI KITAB HADITS:\n- Jaga nomor hadits, sanad, matan hadits, dan takhrij di hamisy; jangan menyingkat sanad.",
+    "mushaf": "ATURAN KATEGORI MUSHAF:\n- Tandai ayat dengan ﴿…﴾ beserta nomor ayatnya persis cetakan; salin apa adanya tanpa mengganti dari hafalan."
+  },
+  "aturan_tata_letak": "ATURAN TATA LETAK & PEMISAHAN BLOK:\n- 'halaman': nomor halaman buku persis cetakan (kosong jika tidak ada). Catat posisinya di 'tata_letak.posisi_nomor'.\n- 'kepala': kepala berjalan di tepi atas (kosong jika tidak ada).\n- 'blok': isi utama berurutan atas→bawah (dan kanan→kiri jika 2 kolom):\n  • 'judul' / 'subjudul': judul kitab, bab, atau fashl; isi 'rata' ('tengah' bila di tengah, 'kanan' bila rata kanan).\n  • 'paragraf': satu butir per paragraf cetakan; 'rata' biasanya 'rata_kanan_kiri' (atau 'tengah'/'kanan' jika memang begitu di cetakan).\n  • 'syair': satu bait per butir; isi 'shadr' (belahan kanan) dan 'ajuz' (belahan kiri), kosongkan 'teks'.\n  • 'tabel': isi 'baris_tabel' (daftar baris, tiap baris = daftar sel dari KANAN ke KIRI), kosongkan 'teks'.\n  • 'kutipan': blok kutipan/basmalah/doa tersendiri yang menjorok atau berbingkai.\n  • 'pemisah': garis/ornamen pemisah antar bagian (kosongkan 'teks').\n- 'hamisy': catatan kaki di bawah garis pemisah halaman, satu butir per catatan, nomor catatan di awal butir. Tanda rujukan di matan, mis. (١), tetap ditulis di tempatnya.\n- 'tepi': catatan pinggir / hasyiyah di samping kanan atau kiri badan utama (kosongkan [] jika tidak ada).\n- Bila ada kata sambung tunggal di pojok kiri bawah halaman kitab lama (ta'qibah/catchword), JANGAN digabungkan ke kalimat akhir paragraf.\n- Halaman kosong / tanpa teks: set tata_letak.jenis='kosong' dan kosongkan semua daftar.",
+  "aturan_salah_cetak": "ATURAN DUGAAN SALAH CETAK (HANYA MELAPOR):\n- Tetap salin teks PERSIS seperti tercetak di `blok`/`tepi`/`hamisy` — JANGAN mengoreksi teks utama.\n- Isi field opsional `dugaan_salah_cetak` (daftar objek `{tertulis, usulan, alasan, lokasi}`) HANYA untuk kata yang TERBACA JELAS di gambar tetapi jelas salah cetak penerbit / tidak bermakna dalam bahasa Arab.\n- JANGAN masukkan variasi ejaan/rasm/kitabah lama (seperti ى/ي di akhir kata, penulisan hamzah ا/أ/إ/ئ/ؤ, ta marbuthah/ha, atau qiraat yang sah) dan JANGAN masukkan kata yang tidak terbaca jelas di gambar (kata ragu/buram tetap ditandai ⟦…⟧, bukan salah cetak).\n- Cantumkan `lokasi` berupa `blok`/`tepi`/`hamisy` + potongan konteks singkat. Jika tidak ada yang jelas salah cetak, kosongkan `[]`.",
+  "templat_prompt": {
+    "tata_letak": "Anda penyalin naskah Arab yang sangat teliti. Kitab: {{KONTEKS}}.\nTranskripsikan satu halaman berikut ({{JUMLAH_GAMBAR}} gambar, urut atas→bawah) dengan mempertahankan TATA LETAK aslinya.\n\nATURAN TRANSKRIPSI ARAB (wajib):\n1. Salin persis yang tercetak, huruf demi huruf, dari KANAN ke KIRI. Jangan memperbaiki, melengkapi, meringkas, atau menerjemahkan. Salah cetak ikut disalin apa adanya.\n2. Harakat: tulis hanya harakat yang tercetak. Jangan memberi harakat pada teks gundul, jangan membuang harakat yang ada. Perhatikan tasydid, tanwin, hamzah, dan titik huruf (ب ت ث ن ي / ج ح خ / ف ق).\n3. Jangan melengkapi dari hafalan. Ayat, hadits, dan syair ditulis sebatas yang TERLIHAT di gambar, walau Anda hafal lanjutannya.\n4. Angka ditulis seperti cetakan: angka Arab-Indic (٠١٢٣٤٥٦٧٨٩) tetap Arab-Indic. Baca tiap digit dengan teliti (٢/٣, ٥/٠, ٦/٧, ٧/٨ sering tertukar).\n5. Kata yang tidak terbaca jelas: tulis bacaan terbaik DI DALAM ⟦…⟧. Yang sama sekali tak terbaca: ⟦؟⟧. Dilarang menebak diam-diam — lebih baik sepuluh tanda ⟦…⟧ daripada satu kata karangan.\n6. Kutipan Al-Quran yang di cetakan diapit kurung ayat ditulis di dalam ﴿…﴾.\n7. Bila beberapa gambar adalah potongan berurutan dari satu halaman dan baris terbawah satu gambar muncul lagi di atas gambar berikutnya (tumpang tindih), tulis baris itu satu kali.\n8. Pakai huruf Arab baku (ي ك ه), tanpa karakter kendali arah, tanpa huruf Latin kecuali memang tercetak.\n\nATURAN TATA LETAK & PEMISAHAN BLOK:\n- 'halaman': nomor halaman buku persis cetakan (kosong jika tidak ada). Catat posisinya di 'tata_letak.posisi_nomor'.\n- 'kepala': kepala berjalan di tepi atas (kosong jika tidak ada).\n- 'blok': isi utama berurutan atas→bawah (dan kanan→kiri jika 2 kolom):\n  • 'judul' / 'subjudul': judul kitab, bab, atau fashl; isi 'rata' ('tengah' bila di tengah, 'kanan' bila rata kanan).\n  • 'paragraf': satu butir per paragraf cetakan; 'rata' biasanya 'rata_kanan_kiri' (atau 'tengah'/'kanan' jika memang begitu di cetakan).\n  • 'syair': satu bait per butir; isi 'shadr' (belahan kanan) dan 'ajuz' (belahan kiri), kosongkan 'teks'.\n  • 'tabel': isi 'baris_tabel' (daftar baris, tiap baris = daftar sel dari KANAN ke KIRI), kosongkan 'teks'.\n  • 'kutipan': blok kutipan/basmalah/doa tersendiri yang menjorok atau berbingkai.\n  • 'pemisah': garis/ornamen pemisah antar bagian (kosongkan 'teks').\n- 'hamisy': catatan kaki di bawah garis pemisah halaman, satu butir per catatan, nomor catatan di awal butir. Tanda rujukan di matan, mis. (١), tetap ditulis di tempatnya.\n- 'tepi': catatan pinggir / hasyiyah di samping kanan atau kiri badan utama (kosongkan [] jika tidak ada).\n- Bila ada kata sambung tunggal di pojok kiri bawah halaman kitab lama (ta'qibah/catchword), JANGAN digabungkan ke kalimat akhir paragraf.\n- Halaman kosong / tanpa teks: set tata_letak.jenis='kosong' dan kosongkan semua daftar.\nKembalikan JSON valid sesuai skema.",
+    "tata_letak_tanpa_konteks": "Anda penyalin naskah Arab yang sangat teliti.\nTranskripsikan satu halaman berikut ({{JUMLAH_GAMBAR}} gambar, urut atas→bawah) dengan mempertahankan TATA LETAK aslinya.\n\nATURAN TRANSKRIPSI ARAB (wajib):\n1. Salin persis yang tercetak, huruf demi huruf, dari KANAN ke KIRI. Jangan memperbaiki, melengkapi, meringkas, atau menerjemahkan. Salah cetak ikut disalin apa adanya.\n2. Harakat: tulis hanya harakat yang tercetak. Jangan memberi harakat pada teks gundul, jangan membuang harakat yang ada. Perhatikan tasydid, tanwin, hamzah, dan titik huruf (ب ت ث ن ي / ج ح خ / ف ق).\n3. Jangan melengkapi dari hafalan. Ayat, hadits, dan syair ditulis sebatas yang TERLIHAT di gambar, walau Anda hafal lanjutannya.\n4. Angka ditulis seperti cetakan: angka Arab-Indic (٠١٢٣٤٥٦٧٨٩) tetap Arab-Indic. Baca tiap digit dengan teliti (٢/٣, ٥/٠, ٦/٧, ٧/٨ sering tertukar).\n5. Kata yang tidak terbaca jelas: tulis bacaan terbaik DI DALAM ⟦…⟧. Yang sama sekali tak terbaca: ⟦؟⟧. Dilarang menebak diam-diam — lebih baik sepuluh tanda ⟦…⟧ daripada satu kata karangan.\n6. Kutipan Al-Quran yang di cetakan diapit kurung ayat ditulis di dalam ﴿…﴾.\n7. Bila beberapa gambar adalah potongan berurutan dari satu halaman dan baris terbawah satu gambar muncul lagi di atas gambar berikutnya (tumpang tindih), tulis baris itu satu kali.\n8. Pakai huruf Arab baku (ي ك ه), tanpa karakter kendali arah, tanpa huruf Latin kecuali memang tercetak.\n\nATURAN TATA LETAK & PEMISAHAN BLOK:\n- 'halaman': nomor halaman buku persis cetakan (kosong jika tidak ada). Catat posisinya di 'tata_letak.posisi_nomor'.\n- 'kepala': kepala berjalan di tepi atas (kosong jika tidak ada).\n- 'blok': isi utama berurutan atas→bawah (dan kanan→kiri jika 2 kolom):\n  • 'judul' / 'subjudul': judul kitab, bab, atau fashl; isi 'rata' ('tengah' bila di tengah, 'kanan' bila rata kanan).\n  • 'paragraf': satu butir per paragraf cetakan; 'rata' biasanya 'rata_kanan_kiri' (atau 'tengah'/'kanan' jika memang begitu di cetakan).\n  • 'syair': satu bait per butir; isi 'shadr' (belahan kanan) dan 'ajuz' (belahan kiri), kosongkan 'teks'.\n  • 'tabel': isi 'baris_tabel' (daftar baris, tiap baris = daftar sel dari KANAN ke KIRI), kosongkan 'teks'.\n  • 'kutipan': blok kutipan/basmalah/doa tersendiri yang menjorok atau berbingkai.\n  • 'pemisah': garis/ornamen pemisah antar bagian (kosongkan 'teks').\n- 'hamisy': catatan kaki di bawah garis pemisah halaman, satu butir per catatan, nomor catatan di awal butir. Tanda rujukan di matan, mis. (١), tetap ditulis di tempatnya.\n- 'tepi': catatan pinggir / hasyiyah di samping kanan atau kiri badan utama (kosongkan [] jika tidak ada).\n- Bila ada kata sambung tunggal di pojok kiri bawah halaman kitab lama (ta'qibah/catchword), JANGAN digabungkan ke kalimat akhir paragraf.\n- Halaman kosong / tanpa teks: set tata_letak.jenis='kosong' dan kosongkan semua daftar.\nKembalikan JSON valid sesuai skema.",
+    "sederhana": "Anda penyalin naskah Arab yang sangat teliti. Kitab: {{KONTEKS}}.\nTranskripsikan satu halaman berikut ({{JUMLAH_GAMBAR}} gambar, urut atas→bawah).\n\nATURAN TRANSKRIPSI ARAB (wajib):\n1. Salin persis yang tercetak, huruf demi huruf, dari KANAN ke KIRI. Jangan memperbaiki, melengkapi, meringkas, atau menerjemahkan. Salah cetak ikut disalin apa adanya.\n2. Harakat: tulis hanya harakat yang tercetak. Jangan memberi harakat pada teks gundul, jangan membuang harakat yang ada. Perhatikan tasydid, tanwin, hamzah, dan titik huruf (ب ت ث ن ي / ج ح خ / ف ق).\n3. Jangan melengkapi dari hafalan. Ayat, hadits, dan syair ditulis sebatas yang TERLIHAT di gambar, walau Anda hafal lanjutannya.\n4. Angka ditulis seperti cetakan: angka Arab-Indic (٠١٢٣٤٥٦٧٨٩) tetap Arab-Indic. Baca tiap digit dengan teliti (٢/٣, ٥/٠, ٦/٧, ٧/٨ sering tertukar).\n5. Kata yang tidak terbaca jelas: tulis bacaan terbaik DI DALAM ⟦…⟧. Yang sama sekali tak terbaca: ⟦؟⟧. Dilarang menebak diam-diam — lebih baik sepuluh tanda ⟦…⟧ daripada satu kata karangan.\n6. Kutipan Al-Quran yang di cetakan diapit kurung ayat ditulis di dalam ﴿…﴾.\n7. Bila beberapa gambar adalah potongan berurutan dari satu halaman dan baris terbawah satu gambar muncul lagi di atas gambar berikutnya (tumpang tindih), tulis baris itu satu kali.\n8. Pakai huruf Arab baku (ي ك ه), tanpa karakter kendali arah, tanpa huruf Latin kecuali memang tercetak.\n\nPEMISAHAN:\n- 'matan' = teks utama halaman. 'hamisy' = catatan kaki di bawah garis pemisah dan catatan di tepi halaman.\n- Tanda rujukan catatan kaki di dalam matan, mis. (١), ditulis di tempatnya.\n- Halaman tanpa teks: semua daftar kosong.\nKembalikan JSON sesuai skema.",
+    "sederhana_tanpa_konteks": "Anda penyalin naskah Arab yang sangat teliti.\nTranskripsikan satu halaman berikut ({{JUMLAH_GAMBAR}} gambar, urut atas→bawah).\n\nATURAN TRANSKRIPSI ARAB (wajib):\n1. Salin persis yang tercetak, huruf demi huruf, dari KANAN ke KIRI. Jangan memperbaiki, melengkapi, meringkas, atau menerjemahkan. Salah cetak ikut disalin apa adanya.\n2. Harakat: tulis hanya harakat yang tercetak. Jangan memberi harakat pada teks gundul, jangan membuang harakat yang ada. Perhatikan tasydid, tanwin, hamzah, dan titik huruf (ب ت ث ن ي / ج ح خ / ف ق).\n3. Jangan melengkapi dari hafalan. Ayat, hadits, dan syair ditulis sebatas yang TERLIHAT di gambar, walau Anda hafal lanjutannya.\n4. Angka ditulis seperti cetakan: angka Arab-Indic (٠١٢٣٤٥٦٧٨٩) tetap Arab-Indic. Baca tiap digit dengan teliti (٢/٣, ٥/٠, ٦/٧, ٧/٨ sering tertukar).\n5. Kata yang tidak terbaca jelas: tulis bacaan terbaik DI DALAM ⟦…⟧. Yang sama sekali tak terbaca: ⟦؟⟧. Dilarang menebak diam-diam — lebih baik sepuluh tanda ⟦…⟧ daripada satu kata karangan.\n6. Kutipan Al-Quran yang di cetakan diapit kurung ayat ditulis di dalam ﴿…﴾.\n7. Bila beberapa gambar adalah potongan berurutan dari satu halaman dan baris terbawah satu gambar muncul lagi di atas gambar berikutnya (tumpang tindih), tulis baris itu satu kali.\n8. Pakai huruf Arab baku (ي ك ه), tanpa karakter kendali arah, tanpa huruf Latin kecuali memang tercetak.\n\nPEMISAHAN:\n- 'matan' = teks utama halaman. 'hamisy' = catatan kaki di bawah garis pemisah dan catatan di tepi halaman.\n- Tanda rujukan catatan kaki di dalam matan, mis. (١), ditulis di tempatnya.\n- Halaman tanpa teks: semua daftar kosong.\nKembalikan JSON sesuai skema."
+  },
+  "skema_halaman": {
+    "bawaan": {
+      "umum": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "mushaf": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "hadits": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan_syarah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks blok pada kitab berlapis: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel",
+                "lapisan"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks catatan tepi / pinggir."
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks pada catatan tepi: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "teks",
+                "lapisan"
+              ]
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan_syarah_hasyiah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks blok pada kitab berlapis: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel",
+                "lapisan"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks catatan tepi / pinggir."
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks pada catatan tepi: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "teks",
+                "lapisan"
+              ]
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "syarah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "hasyiah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      }
+    },
+    "dengan_salah_cetak": {
+      "umum": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "mushaf": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "hadits": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan_syarah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks blok pada kitab berlapis: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel",
+                "lapisan"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks catatan tepi / pinggir."
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks pada catatan tepi: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "teks",
+                "lapisan"
+              ]
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "matan_syarah_hasyiah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks blok pada kitab berlapis: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel",
+                "lapisan"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks catatan tepi / pinggir."
+                },
+                "lapisan": {
+                  "type": "string",
+                  "enum": [
+                    "matan",
+                    "syarah",
+                    "hasyiah"
+                  ],
+                  "description": "Lapisan teks pada catatan tepi: matan | syarah | hasyiah."
+                }
+              },
+              "required": [
+                "teks",
+                "lapisan"
+              ]
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "syarah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      },
+      "hasyiah": {
+        "type": "object",
+        "properties": {
+          "halaman": {
+            "type": "string",
+            "description": "Nomor halaman buku seperti tercetak, atau string kosong."
+          },
+          "kepala": {
+            "type": "string",
+            "description": "Kepala berjalan (judul kitab/bab di tepi atas), atau string kosong."
+          },
+          "tata_letak": {
+            "type": "object",
+            "description": "Ciri tata letak halaman seperti tercetak pada PDF/scan.",
+            "properties": {
+              "jenis": {
+                "type": "string",
+                "enum": [
+                  "kitab",
+                  "sampul",
+                  "daftar_isi",
+                  "syair",
+                  "tabel",
+                  "kosong"
+                ]
+              },
+              "kolom": {
+                "type": "integer",
+                "description": "Jumlah kolom teks utama (1 atau 2)."
+              },
+              "posisi_nomor": {
+                "type": "string",
+                "enum": [
+                  "atas_tengah",
+                  "atas_kanan",
+                  "atas_kiri",
+                  "bawah_tengah",
+                  "bawah_kanan",
+                  "bawah_kiri",
+                  "tidak_ada"
+                ]
+              },
+              "ada_garis_hamisy": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "jenis",
+              "kolom",
+              "posisi_nomor",
+              "ada_garis_hamisy"
+            ]
+          },
+          "blok": {
+            "type": "array",
+            "description": "Daftar blok isi utama berurutan atas→bawah (dan kanan→kiri).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jenis": {
+                  "type": "string",
+                  "enum": [
+                    "judul",
+                    "subjudul",
+                    "paragraf",
+                    "syair",
+                    "tabel",
+                    "kutipan",
+                    "pemisah"
+                  ]
+                },
+                "rata": {
+                  "type": "string",
+                  "enum": [
+                    "kanan",
+                    "tengah",
+                    "kiri",
+                    "rata_kanan_kiri"
+                  ]
+                },
+                "teks": {
+                  "type": "string",
+                  "description": "Isi teks blok. Kosongkan untuk pemisah/syair/tabel."
+                },
+                "shadr": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kanan bait. Selain syair, kosongkan."
+                },
+                "ajuz": {
+                  "type": "string",
+                  "description": "Khusus jenis syair: belahan kiri bait. Selain syair, kosongkan."
+                },
+                "baris_tabel": {
+                  "type": "array",
+                  "description": "Khusus jenis tabel: daftar baris (tiap baris = daftar sel kanan→kiri).",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "jenis",
+                "rata",
+                "teks",
+                "shadr",
+                "ajuz",
+                "baris_tabel"
+              ]
+            }
+          },
+          "hamisy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan kaki di bawah garis pemisah, satu butir per catatan, nomor di awal."
+          },
+          "tepi": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catatan pinggir / hasyiyah di tepi kanan atau kiri halaman (di luar matan), atau []."
+          },
+          "dugaan_salah_cetak": {
+            "type": "array",
+            "description": "Daftar dugaan salah cetak penerbit yang terbaca jelas tapi keliru/tidak bermakna; kosongkan [] jika tidak ada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tertulis": {
+                  "type": "string",
+                  "description": "Kata/frasa persis seperti tercetak."
+                },
+                "usulan": {
+                  "type": "string",
+                  "description": "Dugaan bentuk yang dimaksud."
+                },
+                "alasan": {
+                  "type": "string",
+                  "description": "Alasan singkat mengapa jelas salah cetak."
+                },
+                "lokasi": {
+                  "type": "string",
+                  "description": "Lokasi (blok/tepi/hamisy + potongan konteks)."
+                }
+              },
+              "required": [
+                "tertulis",
+                "usulan",
+                "alasan",
+                "lokasi"
+              ]
+            }
+          }
+        },
+        "required": [
+          "halaman",
+          "kepala",
+          "tata_letak",
+          "blok",
+          "hamisy",
+          "tepi"
+        ]
+      }
+    }
+  }
+}
