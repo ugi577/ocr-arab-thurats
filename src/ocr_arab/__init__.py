@@ -3,4 +3,4 @@
 Dirancang agnostik terhadap agen AI dan siap dijadikan inti layanan untuk
 aplikasi lintas platform (iOS, Android, macOS, Windows, Linux).
 """
-__version__ = '0.2.0'
+__version__ = '0.2.1'

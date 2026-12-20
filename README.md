@@ -21,7 +21,13 @@ Profiles: classical Arabic, Jawi/Pegon (`چ ڠ ڤ ڬ ݢ ڽ ۏ`), bilingual trans
 
 ## Install
 
-The command-line tool is `ocr-arab` and the Python package is `ocr_arab`.
+The command-line tool is `ocr-thurats` (the older name `ocr-arab` still works) and the Python package is `ocr_arab`.
+
+```bash
+pip install ocr-arab-thurats            # or: uv tool install ocr-arab-thurats
+```
+
+From source:
 
 ```bash
 git clone https://github.com/ugi577/ocr-arab-thurats.git && cd ocr-arab-thurats
@@ -85,6 +91,10 @@ Every reading path sends page images to a model provider. Do not use it on docum
 ```
 
 The tests never call the network; they use fake clients. The sample scans in `tests/data` come from the public-domain Leiden edition of *Ṣaḥīḥ al-Bukhārī* (1862); see `tests/data/SUMBER.md`.
+
+## Contributing
+
+Help is welcome, especially from people who read classical Arabic, Jawi, or Pegon: test pages from public-domain books, reports of misread letters or layouts, English translations of the docs, and code. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled [`good first issue`](https://github.com/ugi577/ocr-arab-thurats/labels/good%20first%20issue).
 
 ## License
 

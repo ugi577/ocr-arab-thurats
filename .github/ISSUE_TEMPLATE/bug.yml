@@ -1,0 +1,23 @@
+name: Bug
+description: A command crashed or did something unexpected (not a misreading)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and the full error message
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: env
+    attributes:
+      label: Version, Python, OS
+      placeholder: ocr-arab-thurats 0.2.1, Python 3.12, macOS 16
+    validations:
+      required: true

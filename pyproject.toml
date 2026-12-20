@@ -1,6 +1,6 @@
 [project]
 name = "ocr-arab-thurats"
-version = "0.2.0"
+version = "0.2.1"
 description = "OCR for classical Arabic books: scanned PDFs and photos to RTL Word, Markdown, JSON and fixed-layout EPUB, with deterministic checkers for proofreading."
 readme = "README.md"
 license = "MIT"
@@ -8,7 +8,15 @@ license-files = ["LICENSE"]
 authors = [{ name = "ahmadbs", email = "kontak@syajarah.com" }]
 keywords = ["arabic", "ocr", "turath", "kitab", "rtl", "docx", "epub", "jawi", "pegon"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Natural Language :: Arabic",
     "Topic :: Text Processing :: Linguistic",
     "Topic :: Scientific/Engineering :: Image Recognition",
@@ -21,6 +29,12 @@ dependencies = [
     "python-docx>=1.1",
 ]
 
+[project.urls]
+Homepage = "https://github.com/ugi577/ocr-arab-thurats"
+Documentation = "https://github.com/ugi577/ocr-arab-thurats/blob/main/README.id.md"
+Issues = "https://github.com/ugi577/ocr-arab-thurats/issues"
+Changelog = "https://github.com/ugi577/ocr-arab-thurats/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 # Hanya perlu bila `--model claude-…` / `gpt-…` lewat API key. Jalur langganan (CLI) tidak butuh ini.
 claude = ["anthropic>=2.11"]
@@ -32,6 +46,7 @@ semua = ["anthropic>=2.11", "openai>=3.56", "weasyprint>=60"]
 
 [project.scripts]
 ocr-arab = "ocr_arab.cli:main"
+ocr-thurats = "ocr_arab.cli:main"
 
 [build-system]
 requires = ["hatchling"]

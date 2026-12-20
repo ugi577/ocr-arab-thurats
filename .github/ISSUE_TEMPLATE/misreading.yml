@@ -1,0 +1,40 @@
+name: Misreading
+description: The tool read a word, letter, harakat, or layout wrongly
+labels: ["misreading"]
+body:
+  - type: markdown
+    attributes:
+      value: Please attach only public-domain pages or pages you own. Do not attach pages with personal data.
+  - type: input
+    id: source
+    attributes:
+      label: Book and edition
+      description: Title, publisher or printer, year, page number
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Page image
+      description: Drag the image here, or crop to the lines in question
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the tool produced
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the page says
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command and model
+      placeholder: ocr-thurats baca kitab.pdf --halaman 12 --model gemini-…
