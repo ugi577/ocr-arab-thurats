@@ -32,7 +32,7 @@ Belum didaftarkan, belum ada balasan ke email Agensi. Langkah itu menunggu keput
 
 ## Usulan harga
 
-Usul: **gratis** dulu.
+Keputusan Ahmed (21 Des 2026): **gratis**.
 
 - Kode yang sama gratis di GitHub dan PyPI, jadi harga berbayar mudah dinilai "paket ulang" dan
   pembeli bisa mendapatkannya tanpa membayar.
@@ -47,6 +47,8 @@ Usul: **gratis** dulu.
 ## Listing copy (English, paste into Agensi)
 
 **Name:** ocr-arab-thurats
+
+**Price:** Free
 
 **Tagline:** OCR for classical Arabic books, read by your own agent, with checkers for proofreading.
 
