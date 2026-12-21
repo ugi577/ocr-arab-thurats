@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Agent skill package in `skill/ocr-arab-thurats/` (SKILL.md, setup script, English references) for skill marketplaces; `scripts/buat-zip-skill.sh` builds the ZIP.
+
 ## 0.2.1 (21 December 2026)
 
 - New command name `ocr-thurats`; `ocr-arab` still works as an alias.

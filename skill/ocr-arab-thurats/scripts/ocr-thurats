@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run the private ocr-arab-thurats install made by setup.sh.
+set -euo pipefail
+HOME_DIR="${OCR_THURATS_HOME:-$HOME/.local/share/ocr-thurats-skill}"
+BIN="$HOME_DIR/venv/bin/ocr-thurats"
+if [[ ! -x "$BIN" ]]; then
+  echo "ocr-arab-thurats is not installed yet. Run: bash \"$(dirname "$0")/setup.sh\"" >&2
+  exit 1
+fi
+exec "$BIN" "$@"
