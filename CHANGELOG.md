@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (unreleased)
+## 0.2.1 (21 December 2026)
 
 - New command name `ocr-thurats`; `ocr-arab` still works as an alias.
 - Package metadata for PyPI (`pip install ocr-arab-thurats`), CONTRIBUTING guide, issue templates, and a release workflow.
