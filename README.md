@@ -102,6 +102,6 @@ MIT, see [LICENSE](LICENSE). One required dependency, [PyMuPDF](https://pymupdf.
 
 ## Credit
 
-Created by **ahmadbs · [Syajarah](https://syajarah.com)** (kontak@syajarah.com). Copyright (c) 2026 ahmadbs (Syajarah).
+Created by **ahmadbs · [Syajarah](https://syajarah.com)** (admin@syajarah.com). Copyright (c) 2026 ahmadbs (Syajarah).
 
 You may use, modify, and sell this software. The MIT License requires that the copyright notice and license text above stay in every copy or substantial portion of it, including forks and derived apps. Please keep [NOTICE](NOTICE) as well and, if your app has an "About" or credits screen, mention: *"OCR engine: ocr-arab-thurats by ahmadbs (Syajarah)"*.

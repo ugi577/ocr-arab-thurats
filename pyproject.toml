@@ -5,7 +5,7 @@ description = "OCR for classical Arabic books: scanned PDFs and photos to RTL Wo
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "ahmadbs", email = "kontak@syajarah.com" }]
+authors = [{ name = "ahmadbs", email = "admin@syajarah.com" }]
 keywords = ["arabic", "ocr", "turath", "kitab", "rtl", "docx", "epub", "jawi", "pegon"]
 classifiers = [
     "Development Status :: 4 - Beta",

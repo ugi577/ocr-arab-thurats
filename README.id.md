@@ -394,6 +394,6 @@ curl -s http://127.0.0.1:8765/kontrak | head -c 200
 
 MIT, lihat [LICENSE](LICENSE). Satu dependency wajib, [PyMuPDF](https://pymupdf.readthedocs.io/), berlisensi AGPL-3.0; bila Anda mendistribusikan paket yang ikut menyertakannya, syarat AGPL berlaku untuk paket itu.
 
-Dibuat oleh **ahmadbs · [Syajarah](https://syajarah.com)** (kontak@syajarah.com). Copyright (c) 2026 ahmadbs (Syajarah).
+Dibuat oleh **ahmadbs · [Syajarah](https://syajarah.com)** (admin@syajarah.com). Copyright (c) 2026 ahmadbs (Syajarah).
 
 Boleh dipakai, diubah, dan dijual. Lisensi MIT mewajibkan pemberitahuan hak cipta dan teks lisensi di atas tetap ada di setiap salinan atau bagian substansialnya, termasuk fork dan aplikasi turunan. Mohon sertakan juga berkas [NOTICE](NOTICE) dan, bila aplikasi Anda punya layar "Tentang"/kredit, cantumkan: *"Mesin OCR: ocr-arab-thurats oleh ahmadbs (Syajarah)"*.
