@@ -915,10 +915,10 @@ def main(argv=None):
     )
     sub = ap.add_subparsers(dest='perintah', required=True)
 
-    c = sub.add_parser('cek-pdf', help='analisis PDF (scan/digital, ukuran, 2-up, cropbox) tanpa API')
-    c.add_argument('masukan', nargs='+')
-    c.add_argument('--sampel', type=int, default=12, help='jumlah halaman sampel (bawaan: 12)')
-    c.add_argument('--json', action='store_true', help='cetak keluaran JSON (untuk skrip/app/agen)')
+    c = sub.add_parser('cek-pdf', help='inspect PDF text layers, page sizes, two-page spreads and crop boxes offline')
+    c.add_argument('masukan', nargs='+', help='one or more PDF files')
+    c.add_argument('--sampel', type=int, default=12, help='number of pages to sample per PDF (default: %(default)s)')
+    c.add_argument('--json', action='store_true', help='print the results as JSON')
     c.set_defaults(f=cmd_cek_pdf)
 
     s = sub.add_parser('siapkan', help='buat citra siap-baca + sumber.json (tanpa API)')
@@ -1080,31 +1080,31 @@ def main(argv=None):
     w.add_argument('--penanda-matan', choices=sk.PENANDA_MATAN_SAH, default='otomatis')
     w.set_defaults(f=cmd_word)
 
-    p = sub.add_parser('periksa', help='periksa teks Arab (.md/.txt/.docx/.json) tanpa API')
-    p.add_argument('masukan', nargs='+')
-    p.add_argument('--profil', choices=sk.PROFIL_SAH, default='arab')
-    p.add_argument('--mushaf')
+    p = sub.add_parser('periksa', help='check Arabic text offline and report potential errors')
+    p.add_argument('masukan', nargs='+', help='one or more Arabic text files (.md, .txt, .docx or .json)')
+    p.add_argument('--profil', choices=sk.PROFIL_SAH, default='arab', help='text profile (default: %(default)s)')
+    p.add_argument('--mushaf', help='path to a mushaf JSON file for checking Quran quotations')
     p.set_defaults(f=cmd_periksa)
 
-    u = sub.add_parser('ukur', help='ukur CER, WER, DER harakat terhadap pembanding (folder/.md/.txt/.docx/.json)')
-    u.add_argument('hasil', help='folder hasil OCR atau berkas hasil (.md/.txt/.docx/.json)')
-    u.add_argument('pembanding', help='berkas/folder pembanding/referensi (.md/.txt/.docx/.json)')
-    u.add_argument('--profil', choices=sk.PROFIL_SAH, default='arab')
+    u = sub.add_parser('ukur', help='measure character, word and diacritic error rates against a reference')
+    u.add_argument('hasil', help='OCR output directory or file (.md, .txt, .docx or .json)')
+    u.add_argument('pembanding', help='reference directory or file (.md, .txt, .docx or .json)')
+    u.add_argument('--profil', choices=sk.PROFIL_SAH, default='arab', help='text profile (default: %(default)s)')
     u.add_argument('--abaikan-harakat', action='store_true',
-                   help='hitung CER dan WER tanpa harakat (eksplisit; DER tetap dihitung dari teks berharakat)')
+                   help='ignore diacritics (harakat) for CER and WER but keep them for DER')
     u.add_argument('--abaikan-tanda-baca', action='store_true',
-                   help='abaikan tanda baca (، . : ؛ ؟ ! « » ( ) [ ] { } - … dll.) dan tatwil saat menghitung')
+                   help='ignore punctuation and tatweel (ـ)')
     u.add_argument('--abaikan-nomor-catatan', action='store_true',
-                   help='abaikan penanda nomor catatan kaki inline seperti (١), [٢], (3)')
+                   help='ignore inline footnote markers such as (١), [٢] and (3)')
     u.add_argument('--satukan-alif', action='store_true',
-                   help='satukan variasi alif (ٱ أ إ آ → ا) saat menghitung')
+                   help='treat alif variants (ٱ أ إ آ) as ا')
     u.add_argument('--hanya-matan', action='store_true',
-                   help='ekstrak hanya matan (buang hamisy, catatan tepi, kepala, dan nomor halaman) untuk folder/.json/.md')
+                   help='compare only the main text (matan) in directories, .json files and .md files')
     u.add_argument('--penanda-matan', choices=sk.PENANDA_MATAN_SAH, default='otomatis',
-                   help='penanda matan inline untuk ekstraksi --hanya-matan: otomatis (bawaan) | ayat | kurung | guillemet | tidak')
+                   help='inline marker for extracting the main text with --hanya-matan (default: %(default)s)')
     u.add_argument('--maks-selisih', type=int, default=10,
-                   help='jumlah maksimum selisih terbesar yang ditampilkan (bawaan: 10)')
-    u.add_argument('--json', action='store_true', help='cetak keluaran JSON')
+                   help='limit the number of largest differences shown (default: %(default)s)')
+    u.add_argument('--json', action='store_true', help='print the results as JSON')
     u.set_defaults(f=cmd_ukur)
 
     ul = sub.add_parser('ulang', help='re-OCR terarah hanya halaman berperingatan + laporan diff sebelum/sesudah')
